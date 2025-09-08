@@ -1,0 +1,82 @@
+CREATE DATABASE InformacionBibliografica
+
+USE InformacionBibliografica
+
+--Creacion tabla UBICACION
+CREATE TABLE Ubicacion(
+   Id_ubicacion int IDENTITY NOT NULL,
+   CONSTRAINT pk_ubicacion PRIMARY KEY(Id_ubicacion),
+   Ciudad varchar(50) NOT NULL,
+   Pais varchar(50) NOT NULL,
+   CONSTRAINT uq_ubicacion UNIQUE(Ciudad, Pais)
+)
+
+
+--Creacion tabla EDITORIAL
+CREATE TABLE Editorial(
+   Id_editorial int IDENTITY NOT NULL,
+   Nombre varchar(100) NOT NULL,
+   Id_ubicacion int NOT NULL,
+   CONSTRAINT pk_editorial PRIMARY KEY(Id_editorial),
+   CONSTRAINT fk_editorial_Ubicacion FOREIGN KEY(Id_ubicacion) REFERENCES Ubicacion(Id_ubicacion)
+   )
+
+
+--Creacion tabla SERIE
+CREATE TABLE Serie(
+    Id_serie int IDENTITY NOT NULL,
+    Nombre_serie varchar(100) NOT NULL,
+    Volumen int NULL,
+    Numero int NULL,
+    CONSTRAINT pk_Serie PRIMARY KEY(Id_serie)
+    )
+
+
+--Creacion tabla PUBLICACION
+CREATE TABLE Publicacion(
+    Id_publicacion int IDENTITY NOT NULL,
+    Titulo varchar(200) NOT NULL,
+    Año int NOT NULL,
+    Tipo varchar(50) NOT NULL,
+    Id_editorial int NOT NULL,
+    Id_serie int NULL,
+    CONSTRAINT pk_Publicacion PRIMARY KEY (Id_publicacion),
+    CONSTRAINT fk_Publicacion_Editorial FOREIGN KEY (Id_editorial) REFERENCES Editorial(Id_editorial),
+    CONSTRAINT fk_Publicacion_Serie FOREIGN KEY (Id_serie) REFERENCES Serie(Id_serie)
+)
+
+--Creacion tabla AUTOR
+CREATE TABLE Autor(
+    Id_autor int IDENTITY NOT NULL,
+    Nombre varchar(100) NOT NULL,
+    Tipo_autor varchar(50) NULL,
+    CONSTRAINT pk_Autor PRIMARY KEY (Id_autor)
+)
+
+
+--Creacion tabla PUBLICACION_AUTOR
+CREATE TABLE Publicacion_Autor(
+    Id_publicacion int NOT NULL,
+    Id_autor int NOT NULL,
+    CONSTRAINT pk_Publicacion_Autor PRIMARY KEY (Id_publicacion, Id_autor),
+    CONSTRAINT fk_Publicacion_Autor_Publicacion FOREIGN KEY (Id_publicacion) REFERENCES Publicacion(Id_publicacion),
+    CONSTRAINT fk_Publicacion_Autor_Autor FOREIGN KEY (Id_autor) REFERENCES Autor(Id_autor)
+)
+
+--Creacion tabla DESCRIPTOR
+CREATE TABLE Descriptor(
+    Id_descriptor int IDENTITY NOT NULL,
+    Nombre_descriptor varchar(100) NOT NULL,
+    CONSTRAINT pk_Descriptor PRIMARY KEY (Id_descriptor),
+    CONSTRAINT uq_Descriptor UNIQUE (Nombre_descriptor)
+)
+
+
+--Creacion tabla PUBLICACION_DESCRIPTOR
+CREATE TABLE Publicacion_Descriptor(
+    Id_publicacion int NOT NULL,
+    Id_descriptor int NOT NULL,
+    CONSTRAINT pk_Publicacion_Descriptor PRIMARY KEY (Id_publicacion, Id_descriptor),
+    CONSTRAINT fk_Publicacion_Descriptor_Publicacion FOREIGN KEY (Id_publicacion) REFERENCES Publicacion(Id_publicacion),
+    CONSTRAINT fk_Publicacion_Descriptor_Descriptor FOREIGN KEY (Id_descriptor) REFERENCES Descriptor(Id_descriptor)
+)
